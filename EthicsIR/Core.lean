@@ -46,13 +46,12 @@ inductive Edge : Case A C M F → Case A C M F → Prop where
       (matched : MatchedTarget t u) (inside : t.involves a) (outside : ¬ u.involves b) :
       Edge ⟨.intervene k m a t, facts⟩ ⟨.intervene k m b u, facts⟩
 
-/-- Minimal union of the two readings illustrated in the source: keep either
-    the outer person or the literal target fixed. -/
+/-- Restricted comparison used to test what follows if one identity is held fixed. -/
 def OneFixed (p q : Case A C M F) : Prop :=
   Edge p q ∧ (p.act.actor = q.act.actor ∨ p.act.inner? = q.act.inner?)
 
-/-- The sole ethical requirement, parameterized by the scale's comparison.
-    Many deductions use no order laws at all. -/
+/-- The ethical axiom. Match methods and facts; neither the outer actor's identity
+    nor the literal identity of the target is required to stay fixed. -/
 def Law (lt : V → V → Prop) (L : Case A C M F → V) : Prop :=
   ∀ ⦃p q⦄, Edge p q → lt (L p) (L q)
 

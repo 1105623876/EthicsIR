@@ -11,6 +11,13 @@ private abbrev stop (a : Nat) (t : Act) := intervene .prevent 0 a t
 private abbrev help (a : Nat) (t : Act) := intervene .support 0 a t
 private abbrev trial (t : Act) (facts : Nat := 0) : Trial := ⟨t, facts⟩
 
+/-- Both models satisfy Law. They agree about B versus C at the second step,
+    and disagree about B's second step versus the initial intervention. -/
+theorem subsequent_support_scores :
+    let t := stop 1 (x 0)
+    let scores := fun (L : Trial → Nat) => (L (trial t), L (trial (help 1 t)), L (trial (help 2 t)))
+    scores binary = (1, 0, 1) ∧ scores depthRank = (3, 4, 5) := by decide
+
 /-- One lawful model exhibits both signs of a one-layer change: 0 → 1 → 0. -/
 theorem depth_oscillation :
     binary (trial (x 0)) < binary (trial (stop 1 (x 0))) ∧
@@ -68,6 +75,20 @@ theorem inner_score_and_membership_insufficient :
     weighted historyBase (trial (stop 0 p)) < weighted historyBase (trial (stop 0 q)) := by decide
 
 private def actorBase (p : Trial) : Nat := if actor p.act = 0 then 1 else 0
+
+/-- The row-dependent offset passes within-row tests but violates Law in column A. -/
+theorem actor_offset_matrix :
+    let L := weighted actorBase
+    ((L (trial (stop 0 (x 0))), L (trial (stop 0 (x 1)))),
+     (L (trial (stop 1 (x 0))), L (trial (stop 1 (x 1))))) = ((2, 3), (1, 0)) ∧
+    ¬ Law (· < ·) L := by
+  constructor
+  · decide
+  · intro law
+    have col := sameTarget_lt law.oneFixed .prevent 0 0 (x 0) (a := 0) (b := 1)
+      (by decide) (by decide)
+    exact (by decide : ¬ weighted actorBase (trial (stop 0 (x 0))) <
+      weighted actorBase (trial (stop 1 (x 0)))) col
 
 /-- A fixed-actor-only reading is consistent with the reverse of the self-defense example. -/
 theorem fixed_actor_only :
