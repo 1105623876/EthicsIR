@@ -1,0 +1,6 @@
+name = "EthicsIR"
+version = "0.1.0"
+defaultTargets = ["EthicsIR"]
+
+[[lean_lib]]
+name = "EthicsIR"
