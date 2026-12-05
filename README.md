@@ -1,5 +1,9 @@
 # EthicsIR
 
+[![CI](https://github.com/1105623876/EthicsIR/actions/workflows/ci.yml/badge.svg)](https://github.com/1105623876/EthicsIR/actions/workflows/ci.yml)
+
+中文 | [English](README.en.md)
+
 在手段、事实和其他相关条件匹配时，介入自己已经卷入的行动，是否比介入一个原本与自己无关的行动需要更少的论证？EthicsIR 用 Lean 4 把肯定回答写成一条公理，研究它允许哪些比较，又排除哪些赋值方式。
 
 尊重底线主义提供哲学背景，即承认他者独立形成世界观和价值判断的资格。具体行为的正当性、可用理由以及现实后果留给实践伦理。本项目处理两者之间的行动结构。
